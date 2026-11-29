@@ -248,7 +248,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "I have years of receipts and no log. Where do I start?", a: "Start today, not with the backlog. Enter the baseline, then add rows going forward. Backfill the big items you can date (roof, furnace, water heater, windows) and let the rest go." },
     ],
     cta: "baseline",
-    relatedBlogSlugs: ["home-maintenance-plan-vancouver-wa", "clark-county-housing-market-2026-what-to-fix-first"],
+    relatedBlogSlugs: ["step-3-track-keep-a-living-home-maintenance-log", "home-maintenance-plan-vancouver-wa", "clark-county-housing-market-2026-what-to-fix-first"],
     relatedServiceSlugs: ["property-maintenance"],
   },
   {
@@ -310,7 +310,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "Can you prioritize an inspection report I already have?", a: "Yes. The 360 Roadmap Generator takes the report you already paid for and returns it sorted into NOW, SOON and WAIT with plain language and investment ranges." },
     ],
     cta: "roadmap",
-    relatedBlogSlugs: ["clark-county-housing-market-2026-what-to-fix-first", "5-home-repairs-clark-county-homeowners-keep-putting-off"],
+    relatedBlogSlugs: ["step-4-prioritize-now-soon-wait-for-home-repairs", "fix-small-before-it-is-big-phase-2-of-the-360-method", "clark-county-housing-market-2026-what-to-fix-first", "5-home-repairs-clark-county-homeowners-keep-putting-off"],
     relatedServiceSlugs: ["home-repair", "rot-repair"],
   },
   {
@@ -372,7 +372,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "How is this different from a generic checklist?", a: "A generic checklist tells you what houses need. A calendar tells you when this house needs it, built from your own baseline and roadmap. The second one gets done." },
     ],
     cta: "roadmap",
-    relatedBlogSlugs: ["home-maintenance-plan-vancouver-wa", "summer-home-prep-checklist-clark-county-2026"],
+    relatedBlogSlugs: ["step-5-schedule-build-your-home-maintenance-calendar", "home-maintenance-plan-vancouver-wa", "summer-home-prep-checklist-clark-county-2026"],
     relatedServiceSlugs: ["property-maintenance", "gutter-services", "exterior-painting"],
   },
   {
@@ -434,7 +434,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "Do you tell members to do some things themselves?", a: "Yes, often. Filters, simple caulk, drain maintenance and hose bib covers are quick and satisfying. We would rather make you capable than keep you dependent. The work worth hiring is the work with real downside." },
     ],
     cta: "consultation",
-    relatedBlogSlugs: ["5-home-repairs-clark-county-homeowners-keep-putting-off", "is-it-dry-rot-how-to-tell-clark-county"],
+    relatedBlogSlugs: ["step-6-execute-diy-or-hire-and-getting-it-done", "5-home-repairs-clark-county-homeowners-keep-putting-off", "is-it-dry-rot-how-to-tell-clark-county"],
     relatedServiceSlugs: ["home-repair", "rot-repair", "deck-repair"],
   },
   {
@@ -494,7 +494,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "Which systems should I focus on first?", a: "The ones that cost the most to replace and respond best to care: roof, water heater, furnace and air handler, and exterior coatings on siding, trim and decks." },
     ],
     cta: "consultation",
-    relatedBlogSlugs: ["moss-mold-moisture-pnw-homeowners-guide-roof-siding", "gutters-battle-ground-clean-repair-or-replace", "house-washing-vancouver-wa-soft-wash-vs-pressure-wash"],
+    relatedBlogSlugs: ["step-7-preserve-make-major-systems-last-longer", "build-wealth-through-property-care-phase-3-of-the-360-method", "moss-mold-moisture-pnw-homeowners-guide-roof-siding", "gutters-battle-ground-clean-repair-or-replace", "house-washing-vancouver-wa-soft-wash-vs-pressure-wash"],
     relatedServiceSlugs: ["gutter-services", "pressure-washing", "exterior-painting", "property-maintenance"],
   },
   {
@@ -557,7 +557,7 @@ export const METHOD_STEP_PAGES: MethodStepPage[] = [
       { q: "Is Best ever the right choice?", a: "Often, when you plan to stay, when the finish matters to you daily, or when the neighborhood supports it. The method does not say to choose Good; it says to choose on purpose." },
     ],
     cta: "consultation",
-    relatedBlogSlugs: ["clark-county-housing-market-2026-what-to-fix-first", "interior-carpentry-wet-season-pnw"],
+    relatedBlogSlugs: ["step-8-upgrade-good-better-best-home-improvements", "clark-county-housing-market-2026-what-to-fix-first", "interior-carpentry-wet-season-pnw"],
     relatedServiceSlugs: ["remodeling", "kitchen-remodel", "bathroom-remodel", "deck-repair", "doors-windows"],
   },
   {
