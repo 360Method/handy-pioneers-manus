@@ -18,7 +18,7 @@
  * absent - they are never prerendered and never indexed.
  */
 
-import { ENTITY_DESCRIPTION_SHORT } from "./brand";
+import { ENTITY_DESCRIPTION_SHORT, GOOGLE_RATING_FALLBACK } from "./brand";
 
 export interface PageMeta {
   path: string;
@@ -63,7 +63,7 @@ export const PAGE_META: PageMeta[] = [
     path: "/reviews",
     title: "Customer Reviews - 4.9★ on Google | Handy Pioneers - Vancouver WA",
     description:
-      "Verified reviews from Clark County homeowners: Handy Pioneers holds a 4.9 star rating on 36+ Google reviews from Vancouver WA, Camas, and Battle Ground.",
+      `Verified reviews from Clark County homeowners: Handy Pioneers holds a ${GOOGLE_RATING_FALLBACK.rating.toFixed(1)} star rating on ${GOOGLE_RATING_FALLBACK.count}+ Google reviews from Vancouver WA, Camas, and Battle Ground.`,
   },
   {
     path: "/blog",

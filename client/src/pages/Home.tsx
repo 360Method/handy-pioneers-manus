@@ -27,7 +27,8 @@ import { openInquiry } from "@/lib/inquiry";
 import { track } from "@/lib/analytics";
 import { faqs } from "@/lib/faq";
 import { metaForPath } from "@/lib/pageMeta";
-import { ENTITY_DESCRIPTION, GOOGLE_REVIEWS_URL } from "@/lib/brand";
+import { ENTITY_DESCRIPTION, GOOGLE_REVIEWS_URL, GOOGLE_RATING_FALLBACK } from "@/lib/brand";
+import { useGoogleRating, ratingBadgeLabel, ratingLine } from "@/lib/googleRating";
 
 const HOME_META = metaForPath("/")!;
 
@@ -215,8 +216,8 @@ const HOMEPAGE_JSONLD = [
     ],
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "36",
+      ratingValue: GOOGLE_RATING_FALLBACK.rating.toFixed(1),
+      reviewCount: String(GOOGLE_RATING_FALLBACK.count),
     },
     sameAs: [
       "https://www.facebook.com/profile.php?id=61563097783480",
@@ -299,6 +300,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 // ── Main Export ───────────────────────────────────────────────────────────────
 export default function Home() {
+  const googleRating = useGoogleRating();
   const [, navigate] = useLocation();
   const [showReport, setShowReport] = useState(false);
   const reviewsRef = useRef<HTMLDivElement>(null);
@@ -362,7 +364,7 @@ export default function Home() {
               {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#C8892A" color="#C8892A" />)}
             </div>
             <span className="text-xs font-semibold tracking-wide" style={{ color: "rgba(255,255,255,0.60)", fontFamily: "'Source Sans 3', sans-serif" }}>
-              4.9 · 36 Reviews · Licensed &amp; Insured · Clark County, WA
+              {ratingLine(googleRating)} · Licensed &amp; Insured · Clark County, WA
             </span>
           </div>
 
@@ -643,7 +645,7 @@ export default function Home() {
                         <Icon size={15} color="white" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold" style={{ color: "oklch(0.22 0.07 160)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.label}</p>
+                        <p className="text-xs font-bold" style={{ color: "oklch(0.22 0.07 160)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.href ? ratingBadgeLabel(googleRating) : c.label}</p>
                         <p className="text-xs mt-0.5" style={{ color: "oklch(0.55 0.03 80)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.detail}{c.href ? <span className="underline underline-offset-2"> · Read them</span> : null}</p>
                       </div>
                     </Card>

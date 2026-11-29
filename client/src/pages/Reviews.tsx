@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Star, ArrowLeft, Phone } from "lucide-react";
 import SEO from "@/components/SEO";
 import { openInquiry } from "@/lib/inquiry";
+import { GOOGLE_RATING_FALLBACK } from "@/lib/brand";
 
 export default function Reviews() {
   useEffect(() => {
@@ -21,7 +22,7 @@ export default function Reviews() {
       <SEO
         path="/reviews"
         title="Customer Reviews - 4.9★ on Google | Handy Pioneers - Vancouver WA"
-        description="Read verified reviews from Clark County homeowners. Handy Pioneers holds a 4.9 star rating across 36+ Google reviews from Vancouver WA, Camas, and Battle Ground clients."
+        description={`Read verified reviews from Clark County homeowners. Handy Pioneers holds a ${GOOGLE_RATING_FALLBACK.rating.toFixed(1)} star rating across ${GOOGLE_RATING_FALLBACK.count}+ Google reviews from Vancouver WA, Camas, and Battle Ground clients.`}
       />
       <div
       className="min-h-screen"

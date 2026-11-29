@@ -10,6 +10,7 @@ import { Shield, Award, MapPin, Clock, Users, Wrench } from "lucide-react";
 import SEO from "@/components/SEO";
 import { openInquiry } from "@/lib/inquiry";
 import { GOOGLE_REVIEWS_URL } from "@/lib/brand";
+import { useGoogleRating, ratingBadgeLabel } from "@/lib/googleRating";
 
 const MARCIN_PHOTO =
   "/images/team/marcin-micek.jpg";
@@ -42,6 +43,7 @@ const values = [
 ];
 
 export default function About() {
+  const googleRating = useGoogleRating();
   return (
     <>
       <SEO
@@ -200,7 +202,7 @@ export default function About() {
                           className="text-xs font-bold"
                           style={{ color: "oklch(0.22 0.07 160)" }}
                         >
-                          {c.label}
+                          {c.href ? ratingBadgeLabel(googleRating) : c.label}
                         </p>
                         <p
                           className="text-xs mt-0.5"

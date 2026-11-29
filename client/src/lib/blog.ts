@@ -3097,7 +3097,7 @@ export const blogPosts: BlogPost[] = [
       { type: "p", text: "A verbal agreement is not a plan. It's a conversation. A written scope of work protects both parties - it defines the scope, the materials, the timeline, and the price. If a contractor won't put it in writing, that tells you something important about how they operate. Every Handy Pioneers engagement is documented in a written scope of work, itemized and signed before a single nail is driven." },
       { type: "h2", text: "5. Can you provide local references?" },
       { type: "p", text: "Ask for references from jobs in Clark County, completed in the last 12 months, that are similar in scope to your project. Then call them. Ask about communication, timeliness, quality, and whether they'd hire the contractor again. Our Google reviews are public and reflect real Clark County homeowners - we're proud of every one of them." },
-      { type: "cta", text: "See what Clark County homeowners say about working with us: 4.9 stars across 36 Google reviews.", ctaLabel: "Read Our Google Reviews", ctaAction: "link", ctaHref: GOOGLE_REVIEWS_URL },
+      { type: "cta", text: "See what Clark County homeowners say about working with us, in their own words on Google.", ctaLabel: "Read Our Google Reviews", ctaAction: "link", ctaHref: GOOGLE_REVIEWS_URL },
       { type: "h2", text: "6. What's your warranty policy?" },
       { type: "p", text: "A professional contractor stands behind their work. At Handy Pioneers, we offer a 1-year labor guarantee on all completed work. If something we did fails within a year due to workmanship, we come back and fix it. No charge." },
       { type: "h2", text: "7. Do you use subcontractors, and are they vetted?" },

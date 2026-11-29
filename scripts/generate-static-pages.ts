@@ -56,7 +56,7 @@ function escapeHtml(v: string): string {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 import { SERVICE_AREA_CITIES, SERVICE_AREA_LABEL } from "../client/src/lib/serviceArea";
-import { ENTITY_DESCRIPTION, ONE_LINER, PILLARS } from "../client/src/lib/brand";
+import { ENTITY_DESCRIPTION, ONE_LINER, PILLARS, GOOGLE_RATING_FALLBACK } from "../client/src/lib/brand";
 import { SERVICES, type ServiceDef } from "../client/src/lib/services";
 import { CITIES, ACTIVE_CITIES, WAITLIST_CITIES, type CityDef } from "../client/src/lib/cities";
 import {
@@ -750,7 +750,7 @@ function homeBodyHtml(): string {
     `<li>WA License HANDYP*761NH, licensed contractor, Washington State</li>`,
     `<li>Insured up to $1,000,000 general liability</li>`,
     `<li>1-year labor guarantee on every project; 2 years on structural restorations</li>`,
-    `<li>4.9 stars on Google, 36 reviews</li>`,
+    `<li>${GOOGLE_RATING_FALLBACK.rating.toFixed(1)} stars on Google, ${GOOGLE_RATING_FALLBACK.count} reviews</li>`,
     `<li>Owner Marcin Micek personally leads every assessment; skilled tradesmen execute the work</li>`,
     `</ul>`,
     `<p>Call ${PHONE} or email ${EMAIL}. <a href="${SITE}/contact">Request a consultation</a>.</p>`,
@@ -1058,7 +1058,7 @@ function main() {
                 closes: "13:00",
               },
             ],
-            aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "36" },
+            aggregateRating: { "@type": "AggregateRating", ratingValue: GOOGLE_RATING_FALLBACK.rating.toFixed(1), reviewCount: String(GOOGLE_RATING_FALLBACK.count) },
             sameAs: [
               "https://www.facebook.com/profile.php?id=61563097783480",
               "https://www.instagram.com/handypioneers",

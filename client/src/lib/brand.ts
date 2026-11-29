@@ -79,7 +79,15 @@ export const NEVER_SAY = [
 /**
  * The Google reviews listing for Handy Pioneers (Google Business Profile,
  * place_id ChIJ9TQT34PSgk8RH8gyOvVi8N4). Opens straight to the reviews.
- * Used by the "4.9★ · 36 Reviews" credential badge on Home and About.
+ * Used by the Google reviews credential badge on Home and About.
  */
 export const GOOGLE_REVIEWS_URL =
   "https://search.google.com/local/reviews?placeid=ChIJ9TQT34PSgk8RH8gyOvVi8N4";
+
+/**
+ * Google rating used until the live number loads, and in static places that
+ * cannot fetch (meta descriptions, JSON-LD, prerendered pages). The live
+ * value comes from the estimator backend, /api/public/google-rating (see
+ * lib/googleRating.ts). Bump this now and then so the static copies stay close.
+ */
+export const GOOGLE_RATING_FALLBACK = { rating: 4.9, count: 36 } as const;

@@ -12,11 +12,13 @@ import { Star, ArrowRight, Wrench, ShieldCheck, ChevronDown, FileText } from "lu
 import { useLocation } from "wouter";
 import SampleReportModal from "./SampleReportModal";
 import { openInquiry } from "@/lib/inquiry";
+import { useGoogleRating, ratingLine } from "@/lib/googleRating";
 
 const HERO_BG =
   "/images/site/hero-bg.webp";
 
 export default function Hero() {
+  const googleRating = useGoogleRating();
   const [, navigate] = useLocation();
   const [showReport, setShowReport] = useState(false);
 
@@ -60,7 +62,7 @@ export default function Hero() {
             className="text-xs font-semibold tracking-wide"
             style={{ color: "rgba(255,255,255,0.60)", fontFamily: "'Source Sans 3', sans-serif" }}
           >
-            4.9 · 36 Reviews · Licensed &amp; Insured · Clark County, WA
+            {ratingLine(googleRating)} · Licensed &amp; Insured · Clark County, WA
           </span>
         </div>
 
