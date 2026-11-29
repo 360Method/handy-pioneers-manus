@@ -181,6 +181,7 @@ function RenderBlock({ block }: { block: BlogBlock }) {
             {block.ctaAction === "link" && block.ctaHref ? (
               <a
                 href={block.ctaHref}
+                {...(/^https?:\/\//.test(block.ctaHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="hcp-button"
                 style={{ fontSize: "0.95rem", padding: "0.75rem 1.75rem", textDecoration: "none" }}
               >
