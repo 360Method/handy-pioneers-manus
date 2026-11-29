@@ -63,7 +63,7 @@ export const PAGE_META: PageMeta[] = [
     path: "/reviews",
     title: "Customer Reviews - 4.9★ on Google | Handy Pioneers - Vancouver WA",
     description:
-      "Verified reviews from Clark County homeowners: Handy Pioneers holds a 4.9 star rating on 34+ Google reviews from Vancouver WA, Camas, and Battle Ground.",
+      "Verified reviews from Clark County homeowners: Handy Pioneers holds a 4.9 star rating on 36+ Google reviews from Vancouver WA, Camas, and Battle Ground.",
   },
   {
     path: "/blog",

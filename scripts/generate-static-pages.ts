@@ -750,7 +750,7 @@ function homeBodyHtml(): string {
     `<li>WA License HANDYP*761NH, licensed contractor, Washington State</li>`,
     `<li>Insured up to $1,000,000 general liability</li>`,
     `<li>1-year labor guarantee on every project; 2 years on structural restorations</li>`,
-    `<li>4.9 stars on Google, 34 reviews</li>`,
+    `<li>4.9 stars on Google, 36 reviews</li>`,
     `<li>Owner Marcin Micek personally leads every assessment; skilled tradesmen execute the work</li>`,
     `</ul>`,
     `<p>Call ${PHONE} or email ${EMAIL}. <a href="${SITE}/contact">Request a consultation</a>.</p>`,
@@ -1058,7 +1058,7 @@ function main() {
                 closes: "13:00",
               },
             ],
-            aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "34" },
+            aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "36" },
             sameAs: [
               "https://www.facebook.com/profile.php?id=61563097783480",
               "https://www.instagram.com/handypioneers",

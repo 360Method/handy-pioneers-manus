@@ -75,3 +75,11 @@ export const NEVER_SAY = [
   ["one-and-done, on-call, as-needed", "proactive, on the plan, ahead of it"],
   ["subcontractor, sub, our subs", "vetted crew of skilled tradesmen, licensed specialists"],
 ] as const;
+
+/**
+ * The Google reviews listing for Handy Pioneers (Google Business Profile,
+ * place_id ChIJ9TQT34PSgk8RH8gyOvVi8N4). Opens straight to the reviews.
+ * Used by the "4.9★ · 36 Reviews" credential badge on Home and About.
+ */
+export const GOOGLE_REVIEWS_URL =
+  "https://search.google.com/local/reviews?placeid=ChIJ9TQT34PSgk8RH8gyOvVi8N4";

@@ -27,7 +27,7 @@ import { openInquiry } from "@/lib/inquiry";
 import { track } from "@/lib/analytics";
 import { faqs } from "@/lib/faq";
 import { metaForPath } from "@/lib/pageMeta";
-import { ENTITY_DESCRIPTION } from "@/lib/brand";
+import { ENTITY_DESCRIPTION, GOOGLE_REVIEWS_URL } from "@/lib/brand";
 
 const HOME_META = metaForPath("/")!;
 
@@ -54,7 +54,7 @@ const credentials = [
   { icon: Award, label: "Insured up to $1,000,000", detail: "Full general liability coverage" },
   { icon: Clock, label: "1 & 2-Year Labor Guarantee", detail: "1 year on every project; 2 years on structural restorations" },
   { icon: MapPin, label: "Clark County, WA", detail: "Vancouver, Camas, Battle Ground, Ridgefield, Washougal" },
-  { icon: Users, label: "4.9★ · 34 Reviews", detail: "Verified Google reviews" },
+  { icon: Users, label: "4.9★ · 36 Reviews", detail: "Verified Google reviews", href: GOOGLE_REVIEWS_URL },
   { icon: Wrench, label: "Owner on Every Assessment", detail: "Marcin personally leads every walkthrough; skilled tradesmen execute the work" },
 ];
 
@@ -216,7 +216,7 @@ const HOMEPAGE_JSONLD = [
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
-      reviewCount: "34",
+      reviewCount: "36",
     },
     sameAs: [
       "https://www.facebook.com/profile.php?id=61563097783480",
@@ -362,7 +362,7 @@ export default function Home() {
               {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#C8892A" color="#C8892A" />)}
             </div>
             <span className="text-xs font-semibold tracking-wide" style={{ color: "rgba(255,255,255,0.60)", fontFamily: "'Source Sans 3', sans-serif" }}>
-              4.9 · 34 Reviews · Licensed &amp; Insured · Clark County, WA
+              4.9 · 36 Reviews · Licensed &amp; Insured · Clark County, WA
             </span>
           </div>
 
@@ -635,16 +635,18 @@ export default function Home() {
               <div className="grid grid-cols-2 gap-3">
                 {credentials.map((c) => {
                   const Icon = c.icon;
+                  const Card = c.href ? "a" : "div";
+                  const linkProps = c.href ? { href: c.href, target: "_blank", rel: "noopener noreferrer", "aria-label": `${c.label}: read our Google reviews` } : {};
                   return (
-                    <div key={c.label} className="rounded-xl p-4 border flex gap-3 items-start" style={{ backgroundColor: "oklch(1 0 0)", borderColor: "oklch(0.88 0.015 80)" }}>
+                    <Card key={c.label} {...linkProps} className={`rounded-xl p-4 border flex gap-3 items-start${c.href ? " transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md" : ""}`} style={{ backgroundColor: "oklch(1 0 0)", borderColor: "oklch(0.88 0.015 80)" }}>
                       <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5" style={{ backgroundColor: "oklch(0.22 0.07 160)" }}>
                         <Icon size={15} color="white" />
                       </div>
                       <div>
                         <p className="text-xs font-bold" style={{ color: "oklch(0.22 0.07 160)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.label}</p>
-                        <p className="text-xs mt-0.5" style={{ color: "oklch(0.55 0.03 80)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.detail}</p>
+                        <p className="text-xs mt-0.5" style={{ color: "oklch(0.55 0.03 80)", fontFamily: "'Source Sans 3', sans-serif" }}>{c.detail}{c.href ? <span className="underline underline-offset-2"> · Read them</span> : null}</p>
                       </div>
-                    </div>
+                    </Card>
                   );
                 })}
               </div>

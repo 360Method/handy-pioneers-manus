@@ -21,7 +21,7 @@ export default function Reviews() {
       <SEO
         path="/reviews"
         title="Customer Reviews - 4.9★ on Google | Handy Pioneers - Vancouver WA"
-        description="Read verified reviews from Clark County homeowners. Handy Pioneers holds a 4.9 star rating across 34+ Google reviews from Vancouver WA, Camas, and Battle Ground clients."
+        description="Read verified reviews from Clark County homeowners. Handy Pioneers holds a 4.9 star rating across 36+ Google reviews from Vancouver WA, Camas, and Battle Ground clients."
       />
       <div
       className="min-h-screen"

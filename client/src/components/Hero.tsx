@@ -60,7 +60,7 @@ export default function Hero() {
             className="text-xs font-semibold tracking-wide"
             style={{ color: "rgba(255,255,255,0.60)", fontFamily: "'Source Sans 3', sans-serif" }}
           >
-            4.9 · 34 Reviews · Licensed &amp; Insured · Clark County, WA
+            4.9 · 36 Reviews · Licensed &amp; Insured · Clark County, WA
           </span>
         </div>
 

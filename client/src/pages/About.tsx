@@ -9,6 +9,7 @@ import TopBar from "@/components/TopBar";
 import { Shield, Award, MapPin, Clock, Users, Wrench } from "lucide-react";
 import SEO from "@/components/SEO";
 import { openInquiry } from "@/lib/inquiry";
+import { GOOGLE_REVIEWS_URL } from "@/lib/brand";
 
 const MARCIN_PHOTO =
   "/images/team/marcin-micek.jpg";
@@ -18,7 +19,7 @@ const credentials = [
   { icon: Award, label: "Insured up to $1,000,000", detail: "Full general liability coverage" },
   { icon: Clock, label: "1 & 2-Year Labor Guarantee", detail: "1 year on every project; 2 years on structural restorations" },
   { icon: MapPin, label: "Clark County, WA", detail: "Vancouver, Camas, Battle Ground, Ridgefield, Washougal, La Center" },
-  { icon: Users, label: "4.9★ · 34 Reviews", detail: "Verified Google reviews" },
+  { icon: Users, label: "4.9★ · 36 Reviews", detail: "Verified Google reviews", href: GOOGLE_REVIEWS_URL },
   { icon: Wrench, label: "Consistent Assessment Protocol", detail: "Same standard on every walkthrough · Vetted crew on every project" },
 ];
 
@@ -174,10 +175,15 @@ export default function About() {
               <div className="grid grid-cols-2 gap-3 mt-2">
                 {credentials.map((c) => {
                   const Icon = c.icon;
+                  const Card = c.href ? "a" : "div";
+                  const linkProps = c.href
+                    ? { href: c.href, target: "_blank", rel: "noopener noreferrer", "aria-label": `${c.label}: read our Google reviews` }
+                    : {};
                   return (
-                    <div
+                    <Card
                       key={c.label}
-                      className="rounded-xl p-4 border flex gap-3 items-start"
+                      {...linkProps}
+                      className={`rounded-xl p-4 border flex gap-3 items-start${c.href ? " transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md" : ""}`}
                       style={{
                         backgroundColor: "oklch(1 0 0)",
                         borderColor: "oklch(0.88 0.015 80)",
@@ -201,9 +207,10 @@ export default function About() {
                           style={{ color: "oklch(0.55 0.03 80)" }}
                         >
                           {c.detail}
+                          {c.href ? <span className="underline underline-offset-2"> · Read them</span> : null}
                         </p>
                       </div>
-                    </div>
+                    </Card>
                   );
                 })}
               </div>
