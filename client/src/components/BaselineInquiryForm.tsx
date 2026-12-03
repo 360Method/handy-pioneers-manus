@@ -6,6 +6,7 @@
  * chosen tier/size in sessionStorage, then advances to Step 2 (/baseline/details).
  */
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { useLocation } from "wouter";
 import { getApiBase, isStagingHost } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -64,6 +65,7 @@ export default function BaselineInquiryForm({ tier, sqft, units, source, service
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...getAttribution(),
           firstName: form.firstName.trim(),
           lastName: form.lastName.trim(),
           phone: form.phone.trim(),

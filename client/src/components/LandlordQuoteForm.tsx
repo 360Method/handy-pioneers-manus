@@ -8,6 +8,7 @@
  * then advances to /multifamily/quote (Step 2) where the tailored questions live.
  */
 import { useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { useLocation } from "wouter";
 import { getApiBase, isStagingHost } from "@/lib/api";
 import { track } from "@/lib/analytics";
@@ -73,6 +74,7 @@ export default function LandlordQuoteForm({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...getAttribution(),
           firstName: form.firstName.trim(),
           lastName: form.lastName.trim(),
           email: form.email.trim().toLowerCase(),

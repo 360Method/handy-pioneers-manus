@@ -14,6 +14,7 @@
  */
 
 import { useRef, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { useLocation } from "wouter";
 import { Paperclip, X, Loader2 } from "lucide-react";
 import { getApiBase } from "@/lib/api";
@@ -196,6 +197,7 @@ export default function ProjectInquiryForm({ source, variant = "hero", funnel = 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...getAttribution(),
           firstName: form.firstName.trim(),
           lastName: form.lastName.trim(),
           phone: form.phone.trim(),
