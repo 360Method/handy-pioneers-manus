@@ -13,6 +13,7 @@
  * the instant ack email for these (source: roadmap-funnel-quiet-capture).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
 import { useLocation } from "wouter";
 import { Upload, Link as LinkIcon, CheckCircle } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -117,6 +118,7 @@ export default function RoadmapDetails() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          ...getAttribution(),
           email,
           firstName: form.firstName.trim() || undefined,
           funnel: "roadmap_generator",
