@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const OUT_DIR = resolve(ROOT, "client/public/images/social");
-const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-2.1";
+const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-3";
 
 const BASE_STYLE =
   "Photorealistic editorial photograph, natural light, Pacific Northwest residential setting, " +
